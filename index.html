@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nguyễn Nhật Huy — Bác sĩ Thú y & Nghiên cứu viên</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --slate: #1E293B;
+    --slate-mid: #334155;
+    --slate-light: #475569;
+    --emerald: #10B981;
+    --emerald-dark: #059669;
+    --emerald-glow: rgba(16,185,129,0.15);
+    --white: #FFFFFF;
+    --off-white: #F8FAFC;
+    --border: rgba(30,41,59,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--off-white);
+    color: var(--slate);
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(248,250,252,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(30,41,59,.08); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--slate); letter-spacing:.02em; }
+  .nav-logo span { color:var(--emerald); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size:.875rem; font-weight:500; color:var(--slate-light); text-decoration:none; letter-spacing:.03em; transition:color .2s; }
+  .nav-links a:hover { color:var(--emerald); }
+  .nav-cta { background:var(--slate); color:#fff; padding:.45rem 1.1rem; border-radius:6px; font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; text-decoration:none; transition:background .2s,transform .2s; }
+  .nav-cta:hover { background:var(--emerald-dark); transform:translateY(-1px); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+  .hamburger span { width:22px; height:2px; background:var(--slate); border-radius:2px; transition:.3s; }
+  .mobile-menu { display:none; position:fixed; top:64px; left:0; width:100%; background:rgba(248,250,252,.97); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); padding:1rem 1.5rem 1.5rem; flex-direction:column; gap:.75rem; z-index:99; }
+  .mobile-menu a { font-size:1rem; font-weight:500; color:var(--slate); text-decoration:none; padding:.5rem 0; border-bottom:1px solid var(--border); }
+  .mobile-menu.open { display:flex; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 64px;
+    background: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(16,185,129,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16,185,129,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-accent-blob {
+    position:absolute; right:-120px; top:-80px;
+    width:600px; height:600px; border-radius:50%;
+    background: radial-gradient(circle, rgba(16,185,129,.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner { max-width:1200px; margin:0 auto; padding:4rem 1.5rem; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--emerald-glow); border:1px solid rgba(16,185,129,.25);
+    color:var(--emerald-dark); padding:.35rem .9rem; border-radius:100px;
+    font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    margin-bottom:1.25rem;
+  }
+  .hero-tag .dot { width:6px; height:6px; background:var(--emerald); border-radius:50%; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+  .hero-name { font-size:clamp(2.4rem,5vw,3.8rem); font-weight:900; color:var(--slate); line-height:1.05; margin-bottom:.75rem; }
+  .hero-name em { color:var(--emerald); font-style:normal; }
+  .hero-title { font-family:'Source Sans 3',sans-serif; font-size:1rem; font-weight:500; color:var(--slate-light); letter-spacing:.08em; text-transform:uppercase; margin-bottom:1.5rem; display:flex; align-items:center; gap:.6rem; }
+  .hero-title::before { content:''; width:28px; height:2px; background:var(--emerald); }
+  .hero-desc { font-size:1.05rem; line-height:1.8; color:var(--slate-mid); margin-bottom:2rem; max-width:520px; }
+  .hero-contacts { display:flex; flex-direction:column; gap:.6rem; margin-bottom:2rem; }
+  .hero-contact-item { display:flex; align-items:center; gap:.65rem; font-size:.9rem; color:var(--slate-light); text-decoration:none; transition:color .2s; }
+  .hero-contact-item:hover { color:var(--emerald); }
+  .hero-contact-item i { width:18px; color:var(--emerald); font-size:.85rem; }
+  .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary { background:var(--slate); color:#fff; padding:.7rem 1.6rem; border-radius:8px; font-size:.9rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:.5rem; transition:all .25s; }
+  .btn-primary:hover { background:var(--emerald-dark); transform:translateY(-2px); box-shadow:0 8px 24px rgba(16,185,129,.25); }
+  .btn-outline { border:2px solid var(--slate); color:var(--slate); padding:.65rem 1.5rem; border-radius:8px; font-size:.9rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:.5rem; transition:all .25s; }
+  .btn-outline:hover { border-color:var(--emerald); color:var(--emerald); transform:translateY(-2px); }
+
+  /* ── HERO CARD ── */
+  .hero-card-wrap { position:relative; }
+  .hero-card {
+    background:var(--white); border-radius:20px;
+    border:1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(30,41,59,.1), 0 4px 16px rgba(30,41,59,.06);
+    overflow:hidden; position:relative;
+  }
+  .hero-card-header { background:var(--slate); padding:1.5rem; display:flex; align-items:center; gap:1rem; }
+  .hero-avatar { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--emerald),#059669); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:#fff; flex-shrink:0; border:3px solid rgba(255,255,255,.2); }
+  .hero-card-name { color:#fff; font-size:1rem; font-weight:700; margin-bottom:.2rem; }
+  .hero-card-sub { color:rgba(255,255,255,.6); font-size:.78rem; font-family:'Source Sans 3',sans-serif; }
+  .hero-card-body { padding:1.25rem; }
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  .stat-box { background:var(--off-white); border-radius:10px; padding:.9rem; text-align:center; border:1px solid var(--border); transition:all .25s; }
+  .stat-box:hover { border-color:var(--emerald); transform:translateY(-2px); box-shadow:0 4px 16px var(--emerald-glow); }
+  .stat-num { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:var(--slate); }
+  .stat-label { font-size:.72rem; color:var(--slate-light); margin-top:.15rem; font-weight:500; }
+  .hero-card-badges { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem; }
+  .badge { background:var(--emerald-glow); color:var(--emerald-dark); padding:.25rem .7rem; border-radius:100px; font-size:.72rem; font-weight:600; border:1px solid rgba(16,185,129,.2); }
+  .hero-card-deco { position:absolute; top:-10px; right:-10px; width:80px; height:80px; border-radius:50%; background:radial-gradient(circle,rgba(16,185,129,.12),transparent); }
+
+  /* ── SECTIONS ── */
+  section { padding:5rem 0; }
+  .section-inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+  .section-label { display:inline-flex; align-items:center; gap:.5rem; font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--emerald); margin-bottom:.75rem; }
+  .section-label i { font-size:.7rem; }
+  .section-title { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:700; color:var(--slate); margin-bottom:.5rem; }
+  .section-desc { font-size:1rem; color:var(--slate-light); line-height:1.7; max-width:600px; }
+  .divider { width:48px; height:3px; background:var(--emerald); border-radius:2px; margin:1rem 0 2.5rem; }
+
+  /* ── EDUCATION / TIMELINE ── */
+  #education { background:var(--white); }
+  .timeline { position:relative; padding-left:2rem; }
+  .timeline::before { content:''; position:absolute; left:.45rem; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,var(--emerald),rgba(16,185,129,.1)); }
+  .timeline-item { position:relative; margin-bottom:2.5rem; }
+  .timeline-dot {
+    position:absolute; left:-1.85rem; top:.4rem;
+    width:16px; height:16px; border-radius:50%;
+    background:var(--white); border:2.5px solid var(--emerald);
+    z-index:1; transition:all .3s;
+  }
+  .timeline-item:hover .timeline-dot { background:var(--emerald); box-shadow:0 0 0 4px var(--emerald-glow); }
+  .timeline-card {
+    background:var(--off-white); border-radius:14px; padding:1.4rem 1.6rem;
+    border:1px solid var(--border); transition:all .3s; cursor:default;
+  }
+  .timeline-card:hover { border-color:var(--emerald); box-shadow:0 8px 32px rgba(30,41,59,.08); transform:translateX(4px); }
+  .timeline-period { font-size:.75rem; font-weight:700; color:var(--emerald); letter-spacing:.08em; text-transform:uppercase; margin-bottom:.35rem; }
+  .timeline-degree { font-size:1.1rem; font-weight:700; color:var(--slate); margin-bottom:.2rem; }
+  .timeline-school { font-size:.9rem; color:var(--slate-light); margin-bottom:.6rem; display:flex; align-items:center; gap:.4rem; }
+  .timeline-meta { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
+  .meta-tag { background:rgba(16,185,129,.08); color:var(--emerald-dark); padding:.2rem .65rem; border-radius:6px; font-size:.75rem; font-weight:600; }
+
+  /* AWARDS */
+  .awards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.25rem; margin-top:2rem; }
+  .award-card {
+    background:linear-gradient(135deg,var(--slate) 0%,var(--slate-mid) 100%);
+    border-radius:14px; padding:1.5rem; color:#fff; position:relative; overflow:hidden;
+    transition:all .3s;
+  }
+  .award-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(30,41,59,.25); }
+  .award-card::before { content:''; position:absolute; top:-30px; right:-30px; width:100px; height:100px; background:rgba(16,185,129,.1); border-radius:50%; }
+  .award-icon { width:44px; height:44px; background:var(--emerald-glow); border-radius:10px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+  .award-icon i { color:var(--emerald); font-size:1.1rem; }
+  .award-title { font-size:.95rem; font-weight:700; margin-bottom:.3rem; }
+  .award-year { font-size:.78rem; color:rgba(255,255,255,.5); font-family:'Source Sans 3',sans-serif; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background:var(--off-white); }
+  .exp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:1.5rem; }
+  .exp-card {
+    background:var(--white); border-radius:16px; padding:2rem;
+    border:1px solid var(--border); transition:all .3s; position:relative; overflow:hidden;
+  }
+  .exp-card::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:3px; background:linear-gradient(90deg,var(--emerald),var(--emerald-dark)); transform:scaleX(0); transform-origin:left; transition:transform .35s; }
+  .exp-card:hover { box-shadow:0 12px 40px rgba(30,41,59,.1); transform:translateY(-4px); }
+  .exp-card:hover::after { transform:scaleX(1); }
+  .exp-card-header { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1rem; }
+  .exp-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .exp-icon.medical { background:rgba(30,41,59,.07); }
+  .exp-icon.business { background:rgba(16,185,129,.1); }
+  .exp-icon i { font-size:1.2rem; }
+  .exp-icon.medical i { color:var(--slate); }
+  .exp-icon.business i { color:var(--emerald-dark); }
+  .exp-company { font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--emerald); margin-bottom:.2rem; }
+  .exp-role { font-size:1.05rem; font-weight:700; color:var(--slate); margin-bottom:.2rem; }
+  .exp-period { font-size:.8rem; color:var(--slate-light); display:flex; align-items:center; gap:.35rem; }
+  .exp-divider { height:1px; background:var(--border); margin:1rem 0; }
+  .exp-tasks { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+  .exp-tasks li { font-size:.88rem; color:var(--slate-mid); line-height:1.6; display:flex; gap:.6rem; }
+  .exp-tasks li::before { content:'→'; color:var(--emerald); font-weight:700; flex-shrink:0; margin-top:.05rem; }
+  .exp-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1rem; }
+  .exp-tag { background:var(--off-white); color:var(--slate-light); padding:.2rem .6rem; border-radius:6px; font-size:.73rem; font-weight:500; border:1px solid var(--border); }
+
+  /* ── EVENTS ── */
+  #events { background:var(--white); }
+  .events-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem; }
+  .event-card {
+    border-radius:14px; padding:1.4rem; border:1px solid var(--border);
+    transition:all .3s; background:var(--off-white);
+  }
+  .event-card:hover { border-color:var(--emerald); box-shadow:0 8px 28px rgba(16,185,129,.1); transform:translateY(-3px); }
+  .event-cat { font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.6rem; }
+  .event-cat.volunteer { color:#F59E0B; }
+  .event-cat.academic { color:#6366F1; }
+  .event-cat.community { color:var(--emerald); }
+  .event-title { font-size:.95rem; font-weight:700; color:var(--slate); margin-bottom:.4rem; line-height:1.4; }
+  .event-org { font-size:.82rem; color:var(--slate-light); display:flex; align-items:center; gap:.35rem; }
+  .event-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:.75rem; font-size:.9rem; }
+  .event-icon.volunteer { background:rgba(245,158,11,.1); color:#F59E0B; }
+  .event-icon.academic { background:rgba(99,102,241,.1); color:#6366F1; }
+  .event-icon.community { background:var(--emerald-glow); color:var(--emerald); }
+
+  /* ── COLLAB ── */
+  .collab-box {
+    background:var(--slate); border-radius:20px; padding:3rem;
+    display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:center;
+    margin-top:3rem; position:relative; overflow:hidden;
+  }
+  .collab-box::before { content:''; position:absolute; top:-60px; right:-60px; width:220px; height:220px; background:rgba(16,185,129,.08); border-radius:50%; }
+  .collab-box::after { content:''; position:absolute; bottom:-40px; left:20px; width:140px; height:140px; background:rgba(16,185,129,.05); border-radius:50%; }
+  .collab-text h3 { font-size:1.6rem; color:#fff; margin-bottom:.75rem; }
+  .collab-text p { color:rgba(255,255,255,.65); font-size:.95rem; line-height:1.7; max-width:500px; }
+  .collab-areas { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.25rem; }
+  .collab-area { background:rgba(255,255,255,.07); color:rgba(255,255,255,.8); padding:.3rem .8rem; border-radius:100px; font-size:.78rem; font-weight:500; border:1px solid rgba(255,255,255,.1); }
+  .collab-cta { flex-shrink:0; }
+  .btn-emerald { background:var(--emerald); color:#fff; padding:.8rem 1.8rem; border-radius:10px; font-size:.9rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:.6rem; transition:all .25s; white-space:nowrap; border:none; cursor:pointer; }
+  .btn-emerald:hover { background:var(--emerald-dark); transform:translateY(-2px); box-shadow:0 8px 24px rgba(16,185,129,.4); }
+
+  /* ── SKILLS ── */
+  #skills { background:var(--off-white); }
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+  .skill-cat { background:var(--white); border-radius:14px; padding:1.4rem; border:1px solid var(--border); transition:all .3s; }
+  .skill-cat:hover { border-color:var(--emerald); box-shadow:0 6px 20px rgba(16,185,129,.08); }
+  .skill-cat-title { font-size:.8rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--emerald); margin-bottom:.9rem; display:flex; align-items:center; gap:.5rem; }
+  .skill-list { display:flex; flex-direction:column; gap:.45rem; }
+  .skill-item { font-size:.88rem; color:var(--slate-mid); display:flex; align-items:center; gap:.5rem; }
+  .skill-item::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--emerald); flex-shrink:0; }
+
+  /* ── FOOTER ── */
+  footer { background:var(--slate); color:rgba(255,255,255,.6); text-align:center; padding:2.5rem 1.5rem; font-size:.85rem; }
+  footer strong { color:#fff; font-family:'Playfair Display',serif; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px) {
+    .hero-inner { grid-template-columns:1fr; gap:2.5rem; }
+    .hero-card-wrap { order:-1; }
+    .collab-box { grid-template-columns:1fr; }
+    .collab-cta { text-align:center; }
+  }
+  @media(max-width:640px) {
+    .nav-links, .nav-cta { display:none; }
+    .hamburger { display:flex; }
+    .exp-grid { grid-template-columns:1fr; }
+    .stat-grid { grid-template-columns:1fr 1fr; }
+    .collab-box { padding:2rem 1.5rem; }
+    .edu-layout { grid-template-columns:1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ────────── DATA (easy to update) ────────── -->
+<script>
+const DATA = {
+  name: "Nguyễn Nhật Huy",
+  titleLine1: "Bác sĩ Thú y",
+  titleLine2: "Phó trưởng đơn vị nghiên cứu",
+  intro: "Bác sĩ Thú y với định hướng chuyên sâu về <strong>nghiên cứu tiền lâm sàng</strong> và <strong>quản lý phòng thí nghiệm</strong>. Có kinh nghiệm thực tiễn trong thiết kế thử nghiệm trên động vật, phân tích dữ liệu sinh y và điều phối dự án nghiên cứu tại môi trường bệnh viện quốc tế.",
+  contacts: [
+    { icon: "fa-envelope", label: "nhathuy301021@gmail.com", href: "mailto:nhathuy301021@gmail.com" },
+    { icon: "fa-phone", label: "0932 941 379", href: "tel:0932941379" },
+    { icon: "fa-location-dot", label: "Cần Thơ, Việt Nam", href: "#" }
+  ],
+  stats: [
+    { num: "5+", label: "Năm kinh nghiệm" },
+    { num: "2", label: "Giải thưởng NCKH" },
+    { num: "1", label: "Công trình nghiên cứu" },
+    { num: "MSc", label: "Đang theo học" }
+  ],
+  badges: ["Tiền lâm sàng", "In vivo", "Dữ liệu sinh học", "GLP"],
+  education: [
+    {
+      period: "2025 — Hiện tại",
+      degree: "Thạc sĩ Thú y",
+      school: "Đại học Cần Thơ",
+      tags: ["Nghiên cứu tiền lâm sàng", "Luận văn thạc sĩ", "Nghiên cứu sinh"],
+      active: true
+    },
+    {
+      period: "2019 — 2023",
+      degree: "Bác sĩ Thú y (Xếp loại Giỏi)",
+      school: "Đại học Cần Thơ",
+      tags: ["GPA Giỏi", "NCKH", "Khoa Nông nghiệp"],
+      active: false
+    }
+  ],
+  awards: [
+    { icon: "fa-trophy", title: "Giải Ba Nghiên cứu khoa học cấp Bộ", year: "2023", org: "Bộ Giáo dục & Đào tạo" },
+    { icon: "fa-medal", title: "Giải Nhì Nghiên cứu khoa học cấp Trường", year: "2023", org: "Đại học Cần Thơ" }
+  ],
+  experience: [
+    {
+      type: "medical",
+      icon: "fa-microscope",
+      company: "Bệnh viện ĐKQT S.I.S Cần Thơ",
+      role: "Phó trưởng đơn vị nghiên cứu & thử nghiệm",
+      period: "2023 — Hiện tại",
+      tasks: [
+        "Phụ trách thiết kế và triển khai thử nghiệm trên động vật theo tiêu chuẩn GLP",
+        "Quản lý phòng thí nghiệm và giám sát an toàn sinh học",
+        "Phân tích dữ liệu sinh y và soạn thảo báo cáo nghiên cứu",
+        "Phối hợp với đội ngũ bác sĩ lâm sàng trong các nghiên cứu translational"
+      ],
+      tags: ["GLP", "In vivo", "Quản lý Lab", "Báo cáo KH"]
+    },
+    {
+      type: "business",
+      icon: "fa-seedling",
+      company: "De Heus Vietnam",
+      role: "Nhân viên kinh doanh — Dinh dưỡng Gia súc",
+      period: "2023",
+      tasks: [
+        "Tư vấn kỹ thuật dinh dưỡng và giải pháp thức ăn chăn nuôi",
+        "Xây dựng và duy trì mạng lưới khách hàng trang trại",
+        "Hỗ trợ kỹ thuật phòng bệnh và chăm sóc sức khỏe đàn vật nuôi"
+      ],
+      tags: ["Dinh dưỡng ĐV", "Tư vấn KH", "Chăn nuôi"]
+    }
+  ],
+  events: [
+    { cat: "volunteer", icon: "fa-heart", catLabel: "Tình nguyện", title: "Khám & chữa bệnh thú miễn phí cho hộ nghèo", org: "CLB Thú y Cần Thơ" },
+    { cat: "academic", icon: "fa-flask", catLabel: "Học thuật", title: "Thành viên câu lạc bộ Nghiên cứu khoa học Trường", org: "Đại học Cần Thơ" },
+    { cat: "community", icon: "fa-users", catLabel: "Cộng đồng", title: "Tham gia hội thảo quốc tế về Thú y & Sức khoẻ cộng đồng", org: "VUSTA — 2022" },
+    { cat: "academic", icon: "fa-book-open", catLabel: "Học thuật", title: "Báo cáo nghiên cứu tại Hội nghị Khoa học Trẻ", org: "ĐH Cần Thơ — 2023" },
+    { cat: "volunteer", icon: "fa-paw", catLabel: "Tình nguyện", title: "Tiêm phòng dại miễn phí — Chiến dịch Rabies-Free", org: "Sở NN&PTNT Cần Thơ" },
+    { cat: "community", icon: "fa-hand-holding-heart", catLabel: "Cộng đồng", title: "Hỗ trợ cộng đồng nông thôn về chăn nuôi an toàn", org: "Chương trình Nông thôn mới" }
+  ],
+  collabAreas: ["Nghiên cứu tiền lâm sàng", "Thử nghiệm In vivo / Ex vivo", "Phân tích dược lý", "Mô hình động vật bệnh lý", "Phân tích thống kê sinh y"],
+  skills: [
+    { cat: "Nghiên cứu & Lab", icon: "fa-flask", items: ["Thử nghiệm trên động vật (GLP)", "Phân tích mô học", "Kỹ thuật PCR cơ bản", "Quản lý phòng thí nghiệm", "An toàn sinh học"] },
+    { cat: "Phân tích dữ liệu", icon: "fa-chart-bar", items: ["Thống kê sinh y", "Microsoft Excel / SPSS", "Phân tích kết quả lâm sàng", "Biểu đồ & Báo cáo", "Tổng quan tài liệu khoa học"] },
+    { cat: "Lâm sàng Thú y", icon: "fa-stethoscope", items: ["Khám & chẩn đoán bệnh", "Phẫu thuật thú nhỏ", "Dược lý thú y", "Dinh dưỡng gia súc", "Phòng & kiểm soát dịch bệnh"] },
+    { cat: "Ngoại ngữ & Tin học", icon: "fa-globe", items: ["Tiếng Anh (đọc tài liệu KH)", "Microsoft Office Suite", "Tìm kiếm tài liệu PubMed", "Soạn thảo báo cáo khoa học"] }
+  ]
+};
+</script>
+
+<!-- ────────── NAV ────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">N.N.<span>Huy</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Tổng quan</a></li>
+      <li><a href="#education">Học vấn</a></li>
+      <li><a href="#experience">Kinh nghiệm</a></li>
+      <li><a href="#events">Hoạt động</a></li>
+      <li><a href="#skills">Kỹ năng</a></li>
+    </ul>
+    <a href="#" class="nav-cta" id="downloadCv"><i class="fas fa-download"></i> Tải CV</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero">Tổng quan</a>
+  <a href="#education">Học vấn</a>
+  <a href="#experience">Kinh nghiệm</a>
+  <a href="#events">Hoạt động</a>
+  <a href="#skills">Kỹ năng</a>
+</div>
+
+<!-- ────────── HERO ────────── -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-accent-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="dot"></span> Nghiên cứu viên tiền lâm sàng</div>
+      <h1 class="hero-name" id="heroName"></h1>
+      <p class="hero-title" id="heroTitle"></p>
+      <p class="hero-desc" id="heroDesc"></p>
+      <div class="hero-contacts" id="heroContacts"></div>
+      <div class="hero-actions">
+        <a href="mailto:nhathuy301021@gmail.com" class="btn-primary"><i class="fas fa-paper-plane"></i> Liên hệ ngay</a>
+        <a href="#" class="btn-outline" id="downloadCv2"><i class="fas fa-file-arrow-down"></i> Tải CV</a>
+      </div>
+    </div>
+    <div class="hero-card-wrap fade-up">
+      <div class="hero-card">
+        <div class="hero-card-deco"></div>
+        <div class="hero-card-header">
+          <div class="hero-avatar" id="heroAvatar"></div>
+          <div>
+            <div class="hero-card-name" id="heroCardName"></div>
+            <div class="hero-card-sub" id="heroCardSub"></div>
+          </div>
+        </div>
+        <div class="hero-card-body">
+          <div class="stat-grid" id="statGrid"></div>
+          <div class="hero-card-badges" id="heroBadges"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── EDUCATION ────────── -->
+<section id="education">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label"><i class="fas fa-graduation-cap"></i> Học vấn & Thành tích</div>
+      <h2 class="section-title">Hành trình học thuật</h2>
+      <p class="section-desc">Được đào tạo chuyên sâu tại Đại học Cần Thơ với định hướng nghiên cứu và ứng dụng lâm sàng.</p>
+      <div class="divider"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;" class="edu-layout">
+      <div>
+        <h3 style="font-size:1.1rem;color:var(--slate);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem;"><i class="fas fa-clock" style="color:var(--emerald);font-size:.9rem;"></i> Quá trình đào tạo</h3>
+        <div class="timeline fade-up" id="timelineContainer"></div>
+      </div>
+      <div class="fade-up">
+        <h3 style="font-size:1.1rem;color:var(--slate);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem;"><i class="fas fa-trophy" style="color:var(--emerald);font-size:.9rem;"></i> Giải thưởng nổi bật</h3>
+        <div class="awards-grid" id="awardsContainer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── EXPERIENCE ────────── -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label"><i class="fas fa-briefcase"></i> Kinh nghiệm làm việc</div>
+      <h2 class="section-title">Kinh nghiệm chuyên môn</h2>
+      <p class="section-desc">Kết hợp kinh nghiệm nghiên cứu trong môi trường bệnh viện quốc tế và lĩnh vực kinh doanh nông nghiệp.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="exp-grid" id="expGrid"></div>
+  </div>
+</section>
+
+<!-- ────────── EVENTS ────────── -->
+<section id="events">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label"><i class="fas fa-calendar-star"></i> Hoạt động & Cộng tác</div>
+      <h2 class="section-title">Ngoại khoá & Cộng đồng</h2>
+      <p class="section-desc">Tích cực tham gia các hoạt động tình nguyện, học thuật và cộng đồng trong lĩnh vực thú y.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="events-grid fade-up" id="eventsGrid"></div>
+    <div class="collab-box fade-up">
+      <div class="collab-text">
+        <h3>Mở cửa hợp tác nghiên cứu</h3>
+        <p>Tôi luôn sẵn sàng kết nối với các nhà nghiên cứu, dược sĩ, bác sĩ lâm sàng hoặc tổ chức nghiên cứu có nhu cầu cộng tác về các lĩnh vực tiền lâm sàng, thử nghiệm động vật và phân tích dữ liệu sinh y.</p>
+        <div class="collab-areas" id="collabAreas"></div>
+      </div>
+      <div class="collab-cta">
+        <a href="mailto:nhathuy301021@gmail.com" class="btn-emerald"><i class="fas fa-handshake"></i> Kết nối ngay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────── SKILLS ────────── -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-label"><i class="fas fa-layer-group"></i> Kỹ năng chuyên môn</div>
+      <h2 class="section-title">Năng lực cốt lõi</h2>
+      <p class="section-desc">Tổng hợp kỹ năng nghiên cứu, lâm sàng và phân tích dữ liệu được tích lũy qua thực tiễn.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid fade-up" id="skillsGrid"></div>
+  </div>
+</section>
+
+<!-- ────────── FOOTER ────────── -->
+<footer>
+  <p style="margin-bottom:.4rem;"><strong>Nguyễn Nhật Huy</strong> — Bác sĩ Thú y & Nghiên cứu viên tiền lâm sàng</p>
+  <p>Cần Thơ, Việt Nam &nbsp;·&nbsp; nhathuy301021@gmail.com &nbsp;·&nbsp; 0932 941 379</p>
+  <p style="margin-top:.75rem;font-size:.78rem;opacity:.45;">© 2025 Nguyễn Nhật Huy. Bảo lưu mọi quyền.</p>
+</footer>
+
+<!-- ────────── JS ────────── -->
+<script>
+// ── Render Hero
+document.getElementById('heroName').innerHTML = DATA.name.replace('Huy','<em>Huy</em>');
+document.getElementById('heroTitle').textContent = `${DATA.titleLine1} | ${DATA.titleLine2}`;
+document.getElementById('heroDesc').innerHTML = DATA.intro;
+document.getElementById('heroCardName').textContent = DATA.name;
+document.getElementById('heroCardSub').textContent = DATA.titleLine2;
+document.getElementById('heroAvatar').textContent = DATA.name.split(' ').map(w=>w[0]).slice(-2).join('');
+
+const contactsEl = document.getElementById('heroContacts');
+DATA.contacts.forEach(c => {
+  contactsEl.innerHTML += `<a class="hero-contact-item" href="${c.href}"><i class="fas ${c.icon}"></i>${c.label}</a>`;
+});
+
+const statGrid = document.getElementById('statGrid');
+DATA.stats.forEach(s => {
+  statGrid.innerHTML += `<div class="stat-box"><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div></div>`;
+});
+
+const badges = document.getElementById('heroBadges');
+DATA.badges.forEach(b => { badges.innerHTML += `<span class="badge">${b}</span>`; });
+
+// ── Render Timeline
+const timeline = document.getElementById('timelineContainer');
+DATA.education.forEach(e => {
+  const tags = e.tags.map(t=>`<span class="meta-tag">${t}</span>`).join('');
+  timeline.innerHTML += `
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-period">${e.period} ${e.active?'<span style="background:var(--emerald-glow);color:var(--emerald);padding:.1rem .5rem;border-radius:100px;font-size:.68rem;margin-left:.4rem;">● Đang học</span>':''}</div>
+        <div class="timeline-degree">${e.degree}</div>
+        <div class="timeline-school"><i class="fas fa-university" style="color:var(--emerald);font-size:.75rem;"></i>${e.school}</div>
+        <div class="timeline-meta">${tags}</div>
+      </div>
+    </div>`;
+});
+
+// ── Render Awards
+const awards = document.getElementById('awardsContainer');
+DATA.awards.forEach(a => {
+  awards.innerHTML += `
+    <div class="award-card">
+      <div class="award-icon"><i class="fas ${a.icon}"></i></div>
+      <div class="award-title">${a.title}</div>
+      <div class="award-year">${a.org} — ${a.year}</div>
+    </div>`;
+});
+
+// ── Render Experience
+const expGrid = document.getElementById('expGrid');
+DATA.experience.forEach(e => {
+  const tasks = e.tasks.map(t=>`<li>${t}</li>`).join('');
+  const tags = e.tags.map(t=>`<span class="exp-tag">${t}</span>`).join('');
+  expGrid.innerHTML += `
+    <div class="exp-card fade-up">
+      <div class="exp-card-header">
+        <div class="exp-icon ${e.type}"><i class="fas ${e.icon}"></i></div>
+        <div>
+          <div class="exp-company">${e.company}</div>
+          <div class="exp-role">${e.role}</div>
+          <div class="exp-period"><i class="fas fa-calendar-alt" style="font-size:.72rem;"></i>${e.period}</div>
+        </div>
+      </div>
+      <div class="exp-divider"></div>
+      <ul class="exp-tasks">${tasks}</ul>
+      <div class="exp-tags">${tags}</div>
+    </div>`;
+});
+
+// ── Render Events
+const eventsGrid = document.getElementById('eventsGrid');
+DATA.events.forEach(e => {
+  eventsGrid.innerHTML += `
+    <div class="event-card fade-up">
+      <div class="event-icon ${e.cat}"><i class="fas ${e.icon}"></i></div>
+      <div class="event-cat ${e.cat}">${e.catLabel}</div>
+      <div class="event-title">${e.title}</div>
+      <div class="event-org"><i class="fas fa-building" style="font-size:.72rem;color:var(--emerald);"></i>${e.org}</div>
+    </div>`;
+});
+
+// ── Render Collab Areas
+const collabEl = document.getElementById('collabAreas');
+DATA.collabAreas.forEach(a => { collabEl.innerHTML += `<span class="collab-area">${a}</span>`; });
+
+// ── Render Skills
+const skillsGrid = document.getElementById('skillsGrid');
+DATA.skills.forEach(s => {
+  const items = s.items.map(i=>`<div class="skill-item">${i}</div>`).join('');
+  skillsGrid.innerHTML += `
+    <div class="skill-cat fade-up">
+      <div class="skill-cat-title"><i class="fas ${s.icon}"></i>${s.cat}</div>
+      <div class="skill-list">${items}</div>
+    </div>`;
+});
+
+// ── Scroll animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ── Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── Hamburger
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => mob.classList.toggle('open'));
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mob.classList.remove('open')));
+
+// ── Download CV (print as PDF)
+['downloadCv','downloadCv2'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    e.preventDefault();
+    alert('Chức năng tải CV: Bạn có thể nhấn Ctrl+P (hoặc Cmd+P) để lưu trang này dưới dạng PDF làm CV chuyên nghiệp.');
+  });
+});
+
+// ── Staggered fade for cards
+document.querySelectorAll('.exp-card, .event-card, .skill-cat').forEach((el,i) => {
+  el.style.transitionDelay = `${(i % 4) * 0.1}s`;
+});
+</script>
+</body>
+</html>
